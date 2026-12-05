@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06151D">
+<meta name="description" content="埔里與日月潭慢旅三天兩夜，湖畔連住兩晚、步調舒緩與在地風土故事，歡迎加入 LINE 洽詢細節與梯次。">
+<title>埔里・日月潭山湖慢旅三天兩夜｜安捷國際旅行社 ENVOY</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PPP4CT61HC"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-PPP4CT61HC');
+</script>
+
+<style>
+:root {
+  --ink:#11221b;
+  --soft:#4a5c53;
+  --rose:#b64f68;
+  --roseLight:#fff0f2;
+  --cream:#fcf8f3;
+  --leaf:#2e604a;
+  --border:#e2dbce;
+  --gold:#c5a059;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'Noto Sans TC',sans-serif;
+  font-size:17px;
+  line-height:1.75;
+  overflow-x:hidden;
+}
+a{color:inherit}
+button{font:inherit}
+.container{width:min(1000px,calc(100% - 36px));margin:auto}
+
+/* 頂部導覽 */
+.nav{
+  position:fixed;top:0;left:0;right:0;
+  background:rgba(6,21,29,.95);
+  border-bottom:1px solid rgba(255,255,255,.1);
+  z-index:1000;
+  backdrop-filter:blur(12px);
+}
+.navinner{
+  max-width:1040px;margin:auto;
+  display:flex;align-items:center;
+  justify-content:space-between;
+  min-height:64px;padding:0 20px;
+}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  text-decoration:none;
+}
+.brand img{height:38px;width:auto;object-fit:contain}
+.brand-en{
+  font:700 17px Montserrat,sans-serif;
+  letter-spacing:3px;color:white;
+}
+.brand-zh{
+  color:var(--gold);font-size:10px;
+  font-weight:700;letter-spacing:1px;
+}
+.home-link{
+  color:white;text-decoration:none;
+  border:1px solid #64748b;
+  border-radius:24px;
+  padding:5px 14px;font-size:13px;
+  font-weight:700;
+}
+
+/* 主視覺 */
+.hero{
+  position:relative;min-height:52vh;
+  display:flex;align-items:flex-end;
+  padding:110px 24px 38px;
+  background:#0b222e;
+  overflow:hidden;
+}
+.hero-image{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;object-position:center 35%;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(6,21,29,.25),rgba(6,21,29,.78) 80%,var(--cream)),
+    linear-gradient(90deg,rgba(6,21,29,.78),transparent);
+}
+.hero-content{
+  position:relative;z-index:2;
+  max-width:920px;width:100%;margin:auto;
+  color:white;
+}
+.hero-badge{
+  display:inline-block;
+  background:rgba(182,79,104,.3);
+  border:1px solid #df879d;
+  color:#ffd0da;
+  padding:5px 13px;border-radius:20px;
+  font-size:13px;font-weight:800;
+  margin-bottom:12px;
+}
+.hero h1{
+  font-family:'Noto Serif TC',serif;
+  font-size:clamp(29px,5vw,44px);
+  line-height:1.3;
+  margin-bottom:10px;
+  text-shadow:0 3px 12px #0008;
+}
+.hero-sub{
+  color:#bae6fd;font-weight:700;
+  font-size:clamp(15px,2.5vw,19px);
+  margin-bottom:16px;
+}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{
+  background:rgba(6,21,29,.83);
+  border:1px solid #ffffff50;
+  padding:6px 13px;border-radius:12px;
+  font-size:13px;font-weight:700;
+}
+
+/* 適合什麼類型的人 */
+.audience-section{padding:34px 0 18px}
+.section-head{margin-bottom:16px}
+.section-head h2{
+  font-family:'Noto Serif TC',serif;
+  font-size:clamp(22px,3.5vw,28px);
+  line-height:1.35;
+  margin-bottom:6px;
+}
+.section-head p{font-size:15px;color:var(--soft)}
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+.feature{
+  background:white;border:1.5px solid var(--border);
+  border-radius:16px;padding:23px;
+  box-shadow:0 4px 14px #24352f09;
+}
+.feature h3{font-size:19px;line-height:1.45;margin-bottom:7px}
+.feature p{font-size:15px;color:var(--soft);line-height:1.75}
+
+/* 引路人 */
+.guide{
+  background:white;
+  border:1.5px solid #ebd9db;
+  border-radius:18px;
+  padding:22px;
+  display:flex;gap:20px;
+  align-items:center;
+  margin:14px 0 25px;
+}
+.guide img{
+  width:100px;height:100px;
+  border-radius:50%;object-fit:cover;
+  border:3px solid var(--roseLight);
+  flex-shrink:0;
+}
+.guide h2{font-size:21px}
+.guide-sub{
+  color:var(--rose);
+  font-size:13px;font-weight:800;
+  margin-bottom:8px;
+}
+.guide p{font-size:15px;color:#2b3d36}
+
+/* 摺疊內容 */
+.accordions{padding:0 0 35px}
+.accordion{
+  background:white;
+  border:1.5px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  margin-bottom:14px;
+}
+.accordion[open]{border-color:var(--rose)}
+.accordion summary{
+  list-style:none;cursor:pointer;
+  padding:18px 22px;
+  font-size:18px;font-weight:800;
+  display:flex;align-items:center;
+  justify-content:space-between;
+}
+.accordion summary::-webkit-details-marker{display:none}
+.accordion summary::after{
+  content:"▼";color:var(--rose);
+  font-size:13px;transition:transform .2s;
+}
+.accordion[open] summary::after{transform:rotate(180deg)}
+.accordion-content{
+  border-top:1px solid #f1ece4;
+  background:#faf8f5;
+  padding:18px 22px 22px;
+}
+.section-note{
+  font-size:14px;color:var(--soft);
+  margin-bottom:12px;
+}
+
+.day-highlight-card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px 18px;
+  margin-bottom:12px;
+}
+.day-highlight-card:last-child{margin-bottom:0}
+.day-tag{
+  display:inline-block;
+  background:var(--roseLight);
+  color:var(--rose);
+  font-size:12px;font-weight:800;
+  padding:2px 10px;border-radius:999px;
+  margin-bottom:6px;
+}
+.day-highlight-card h3{font-size:17px;margin-bottom:5px}
+.day-highlight-card p{font-size:14.5px;color:var(--soft)}
+
+.info-card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px 17px;
+  margin-bottom:10px;
+}
+.info-card:last-child{margin-bottom:0}
+.info-card h3{font-size:16px;margin-bottom:4px}
+.info-card p{font-size:14px;color:var(--soft)}
+
+.step{
+  display:flex;gap:14px;
+  align-items:flex-start;
+}
+.step-label{
+  flex-shrink:0;
+  background:var(--ink);
+  color:white;
+  padding:4px 10px;
+  border-radius:15px;
+  font-size:12px;font-weight:800;
+}
+.step:nth-child(2) .step-label{background:#d97706}
+.step:nth-child(3) .step-label{background:var(--rose)}
+
+.line-cta-box{
+  margin-top:14px;
+  background:white;
+  border:1.5px solid #ebd9db;
+  border-radius:14px;
+  padding:18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.line-cta-box p{font-size:14.5px;color:var(--soft);max-width:560px}
+.line-cta-link{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#06a54e;color:white;
+  text-decoration:none;font-weight:800;font-size:14px;
+  padding:10px 18px;border-radius:10px;
+  white-space:nowrap;
+}
+
+/* 頁尾 */
+.footer{
+  background:#051218;
+  color:#94a3b8;
+  padding:30px 20px 110px;
+  font-size:12px;
+}
+.footer-inner{max-width:1000px;margin:auto}
+.footer strong{color:#cbd5e1;font-size:13px}
+.footer a{color:#4ade80}
+.footer p{margin:7px 0}
+
+/* 固定 LINE */
+.sticky{
+  position:fixed;bottom:0;left:0;right:0;
+  z-index:200;
+  background:rgba(255,254,252,.98);
+  padding:10px 18px calc(10px + env(safe-area-inset-bottom));
+  display:flex;justify-content:center;
+  box-shadow:0 -4px 18px #24352f25;
+}
+.sticky a{
+  display:flex;align-items:center;
+  justify-content:center;
+  width:min(100%,500px);
+  min-height:51px;
+  border-radius:12px;
+  background:#06a54e;
+  color:white;
+  font-size:18px;font-weight:800;
+  text-decoration:none;
+}
+
+@media(max-width:768px){
+  .hero{min-height:48vh;padding:90px 18px 27px}
+  .features-grid{grid-template-columns:1fr}
+  .guide{flex-direction:column;align-items:flex-start}
+  .guide img{width:90px;height:90px}
+}
+</style>
+
+<link rel="canonical" href="https://envoytravel.tw/tours/sunmoonlake-slow-travel.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://envoytravel.tw/tours/sunmoonlake-slow-travel.html">
+<meta property="og:title" content="埔里・日月潭山湖慢旅三天兩夜｜安捷國際旅行社 ENVOY">
+<meta property="og:description" content="埔里與日月潭山湖慢旅三天兩夜，湖畔連住兩晚、步調舒緩與在地風土故事，歡迎加入 LINE 洽詢細節與梯次。">
+</head>
+
+<body>
+
+<!-- 導覽列 -->
+<nav class="nav">
+  <div class="navinner">
+    <a href="/" class="brand">
+      <img src="/ENVOY_Emblem_Transparent.png"
+           onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/envoytraveltaiwan-walker/map/main/ENVOY_Emblem_Transparent.png';"
+           alt="ENVOY 標誌">
+      <div>
+        <div class="brand-en">ENVOY</div>
+        <div class="brand-zh">安捷國際旅行社</div>
+      </div>
+    </a>
+    <a href="/" class="home-link">回首頁</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- 主視覺 -->
+<header class="hero">
+  <img class="hero-image"
+       src="https://github.com/envoytraveltaiwan-walker/sunmoonlake-reunion-2026/blob/main/%E5%90%91%E5%B1%B1%E9%81%8A%E5%AE%A2%E4%B8%AD%E5%BF%83.jpg?raw=1"
+       alt="日月潭山湖風景">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">三天兩夜 ‧ 原鄉引路人 莉梅姐 37 年私選</div>
+    <h1>埔里與日月潭山湖慢旅</h1>
+    <p class="hero-sub">三天兩夜 ‧ 湖畔連住兩晚 ‧ 步調舒緩不趕路 ‧ 在地風土與建築故事</p>
+    <div class="pills">
+      <span class="pill">三天兩夜</span>
+      <span class="pill">湖畔連住兩晚・免收行李</span>
+      <span class="pill">步調從容・好走不趕行程</span>
+      <span class="pill">山城紙藝・湖光纜車・酒鄉風味</span>
+    </div>
+  </div>
+</header>
+
+<!-- 適合什麼類型的人 -->
+<section class="audience-section">
+  <div class="container">
+    <div class="section-head">
+      <h2>這趟三天兩夜旅程，適合喜歡什麼類型的人？</h2>
+      <p>不追求打卡趕點，而是把時間留給風景、故事與同行的人；無論哪個年齡層，只要喜歡慢步調都很合適。</p>
+    </div>
+
+    <div class="features-grid">
+
+      <article class="feature">
+        <h3>喜歡「不趕行程、每天少收一次行李」的人</h3>
+        <p>同一間湖畔飯店連住兩晚，不用天天打包奔波；上午看湖景、午後漫步或小憩，把體力留給真正想看的地方。</p>
+      </article>
+
+      <article class="feature">
+        <h3>偏好「平緩好走、不想爬坡趕路」的人</h3>
+        <p>路線以湖畔散步、遊湖搭船、纜車與車程串聯為主，並貼心留意步行與上下船節奏，走得自在、聊得盡興。</p>
+      </article>
+
+      <article class="feature">
+        <h3>喜歡「聽風景背後的故事與文化」的人</h3>
+        <p>從埔里手工紙與釀酒歷史、地名由來、清水模建築到山城風味餐，每個停留點都有值得細細品味的背景與人情。</p>
+      </article>
+
+      <article class="feature">
+        <h3>想和「老朋友、伴侶或家人」好好聚聚的人</h3>
+        <p>白天看山看水、晚上同桌吃飯聊天，沒有緊湊催促的壓迫感，很適合好友相約、夫妻同行或家族出遊。</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 引路人介紹 -->
+<section class="container">
+  <div class="guide">
+    <img src="/莉梅姐.png"
+         onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/envoytraveltaiwan-walker/map/main/%E8%8E%89%E6%A2%85%E5%A7%90.png';"
+         alt="莉梅姐">
+    <div>
+      <h2>行程引路人 ｜ 莉梅姐</h2>
+      <div class="guide-sub">37 年旅遊資歷私選路線 ‧ 陪伴旅人慢慢走進台灣風景</div>
+      <p>莉梅姐走過無數路線，深知一趟好旅行不在於跑了幾個點，而在於節奏是否剛剛好。她把埔里與日月潭的山水、文化與餐桌故事串成一條舒服的路線，讓大家能自在看風景、好好說說話。想了解梯次安排、報價或團體包團，歡迎直接加入 LINE 洽詢。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 詳細資訊 -->
+<section class="container accordions">
+
+  <!-- 行程亮點輪廓 -->
+  <details class="accordion" open>
+    <summary>三天兩夜行程亮點輪廓</summary>
+    <div class="accordion-content">
+      <p class="section-note">以下為三天兩夜行程主軸概覽，實際出發梯次、集合方式與細部安排依當期規劃為準，歡迎加入 LINE 詢問：</p>
+
+      <article class="day-highlight-card">
+        <span class="day-tag">第一天・埔里山城與湖畔初見</span>
+        <h3>走進紙鄉與湖光，傍晚入住湖畔</h3>
+        <p>認識埔里在地風土與手工紙體驗，午後前往日月潭向山湖畔散步賞景，接著入住湖畔飯店並享用晚餐。</p>
+      </article>
+
+      <article class="day-highlight-card">
+        <span class="day-tag">第二天・湖面遊船與高空視角</span>
+        <h3>搭船遊湖、老街漫步與纜車山林</h3>
+        <p>從湖面欣賞潭景與地名故事，逛老街品嚐在地小吃與紅茶，再搭纜車俯瞰湖山輪廓，晚上回到飯店享用合菜。</p>
+      </article>
+
+      <article class="day-highlight-card">
+        <span class="day-tag">第三天・山城餐桌與甜蜜收尾</span>
+        <h3>埔里紹興宴、紙管建築與伴手禮</h3>
+        <p>品嚐埔里特色紹興料理，走訪充滿重建故事的紙教堂與巧克力城堡，帶著滿滿回憶從容賦歸。</p>
+      </article>
+
+      <div class="line-cta-box">
+        <p>想看完整梯次日期、報價或客製包團建議？加入官方 LINE 讓專人一對一為您說明。</p>
+        <a href="https://lin.ee/Z3c7Qam" target="_blank" rel="noopener" class="line-cta-link" data-line-loc="accordion_cta">加入 LINE 洽詢行程</a>
+      </div>
+    </div>
+  </details>
+
+  <!-- 出發與洽詢說明 -->
+  <details class="accordion" id="askDetails">
+    <summary>洽詢前常見問題</summary>
+    <div class="accordion-content">
+
+      <article class="info-card">
+        <h3>一個人可以報名，或找朋友一起包團嗎？</h3>
+        <p>歡迎洽詢！無論是個人想參加、好友揪團或家族出遊，都可以先透過 LINE 告訴我們人數與希望的時間，由專人協助確認成團與安排。</p>
+      </article>
+
+      <article class="info-card">
+        <h3>步行量會不會很大？</h3>
+        <p>整體以輕鬆散步、搭船、搭車與纜車為主，不會安排高強度爬山；若有同行者希望調整步行節奏或有飲食禁忌，也歡迎提前在 LINE 提出。</p>
+      </article>
+
+      <article class="info-card">
+        <h3>費用與出發梯次怎麼確認？</h3>
+        <p>因房型配置、出發日期與團體規模不同，詳細報價與最新梯次請直接加入 LINE 詢問，客服將為您提供清楚說明。</p>
+      </article>
+
+    </div>
+  </details>
+
+  <!-- 洽詢步驟 -->
+  <details class="accordion" id="bookingDetails">
+    <summary>怎麼洽詢與報名？</summary>
+    <div class="accordion-content">
+
+      <div class="info-card step">
+        <span class="step-label">STEP 1</span>
+        <div>
+          <h3>點選下方綠色按鈕加入 LINE</h3>
+          <p>加入安捷國際旅行社官方 LINE 好友。</p>
+        </div>
+      </div>
+
+      <div class="info-card step">
+        <span class="step-label">STEP 2</span>
+        <div>
+          <h3>留下想出遊的人數與大致日期</h3>
+          <p>簡單告訴我們預計參加人數、偏好時間或特殊需求即可。</p>
+        </div>
+      </div>
+
+      <div class="info-card step">
+        <span class="step-label">STEP 3</span>
+        <div>
+          <h3>由專人為您回覆完整細節</h3>
+          <p>客服人員會依您的需求提供最新梯次、費用與行程說明。</p>
+        </div>
+      </div>
+
+    </div>
+  </details>
+
+</section>
+</main>
+
+<!-- 頁尾 -->
+<footer class="footer">
+  <div class="footer-inner">
+    <strong>安捷國際旅行社有限公司 ｜ ENVOY INTERNATIONAL TRAVEL SERVICE CO., LTD.</strong>
+    <p>交通部觀光署註冊旅行業 ‧ 甲種 592000 號</p>
+    <p>交觀甲字第 5920 號 ｜ 統一編號：16169138</p>
+    <p>代表人：楊寶惠</p>
+    <p>地址：臺北市中山區長安東路2段50號5樓之1</p>
+    <p><a href="/">回首頁</a> ｜ <a href="https://lin.ee/Z3c7Qam" target="_blank" rel="noopener" data-line-loc="footer">官方 LINE 洽詢</a></p>
+    <p>加入官方帳號，更多行程歡迎再次看到大家參加莉梅姐行程！</p>
+    <p>© 2026 ENVOY TRAVEL. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- 固定 LINE 按鈕 -->
+<div class="sticky">
+  <a href="https://lin.ee/Z3c7Qam" target="_blank" rel="noopener" data-line-loc="sticky_bottom">
+    LINE 洽詢行程細節與梯次
+  </a>
+</div>
+
+<script>
+const TOUR_INFO = {
+  tour_id: 'sunmoonlake_slow_travel',
+  tour_name: '埔里與日月潭山湖慢旅三天兩夜',
+  currency: 'TWD'
+};
+
+function trackTourEvent(eventName, params = {}) {
+  if (typeof gtag !== 'function') return;
+  gtag('event', eventName, {
+    ...TOUR_INFO,
+    ...params
+  });
+}
+
+document.addEventListener('click', function(e) {
+  const link = e.target.closest('a[href*="lin.ee/"]');
+  if (!link) return;
+  const loc = link.dataset.lineLoc || 'other';
+  trackTourEvent('contact_line', {
+    contact_method: 'LINE',
+    button_location: loc
+  });
+});
+
+document.getElementById('askDetails')?.addEventListener('toggle', function() {
+  if (this.open) {
+    trackTourEvent('view_faq', { section_name: 'faq' });
+  }
+});
+
+document.getElementById('bookingDetails')?.addEventListener('toggle', function() {
+  if (this.open) {
+    trackTourEvent('view_booking_details', { section_name: 'booking' });
+  }
+});
+</script>
+
+</body>
+</html>
