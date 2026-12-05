@@ -46,55 +46,123 @@
       font-family: 'Noto Serif TC', serif;
     }
 
-    /* 導覽列 */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(249, 246, 240, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-soft);
-      padding: 0.75rem 1rem;
+    /* 左上角公司 Logo 頂部列 */
+    .top-brand-bar {
+      max-width: 960px;
+      margin: 1rem auto 0;
+      padding: 0 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
     }
 
-    .nav-inner {
+    .top-brand-link {
+      display: inline-flex;
+      align-items: center;
+      background: #142B2D;
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(20, 43, 45, 0.12);
+    }
+
+    .top-brand-link img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    /* 右下角懸浮三點圓鈕 */
+    .fab-dots {
+      position: fixed;
+      right: 1.15rem;
+      bottom: 1.15rem;
+      z-index: 200;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent-teal);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(25, 51, 53, 0.28);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .fab-dots:hover {
+      background: #21484B;
+      transform: translateY(-2px);
+    }
+
+    .fab-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      display: block;
+    }
+
+    /* 點擊後展開在頁面最下方的導航欄 */
+    .bottom-nav-drawer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 190;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-soft);
+      box-shadow: 0 -10px 30px rgba(38, 35, 31, 0.14);
+      padding: 0.85rem 4.6rem 0.85rem 1rem;
+      transform: translateY(110%);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 0.24s ease, opacity 0.24s ease, visibility 0.24s ease;
+    }
+
+    .bottom-nav-drawer.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .bottom-nav-inner {
       max-width: 960px;
       margin: 0 auto;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.65rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }
 
-    .nav-brand {
-      font-family: 'Noto Serif TC', serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--accent-teal);
-      text-decoration: none;
+    .bottom-nav-inner::-webkit-scrollbar {
+      display: none;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 1.1rem;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .nav-links a {
+    .bottom-nav-inner a {
       text-decoration: none;
       color: var(--ink-secondary);
-      font-size: 0.92rem;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-soft);
+      font-size: 0.9rem;
       font-weight: 500;
-      padding: 0.2rem 0.45rem;
-      border-radius: 4px;
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: all 0.2s;
     }
 
-    .nav-links a:hover {
-      color: var(--accent-ochre);
-      background: var(--accent-ochre-light);
+    .bottom-nav-inner a:hover {
+      color: #FFFFFF;
+      background: var(--accent-ochre);
+      border-color: var(--accent-ochre);
     }
 
     /* 書封 Hero Section */
@@ -335,6 +403,40 @@
       text-align: center;
     }
 
+    /* 今昔記憶對照框（保留光華島今昔對照，右圖放入真實日月潭湖景，左圖可補老照片） */
+    .memory-dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+
+    .memory-old-box {
+      border: 1.5px dashed #C7BBA7;
+      background: linear-gradient(145deg, #EAE3D5 0%, #DFD5C3 100%);
+      border-radius: 7px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 210px;
+    }
+
+    .memory-old-title {
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent-teal);
+      margin-bottom: 0.35rem;
+    }
+
+    .memory-old-desc {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
     /* 行程看點與在地風味 */
     .today-scene {
       color: var(--ink-secondary);
@@ -491,38 +593,29 @@
 
     @media (max-width: 640px) {
       html { font-size: 17px; }
-      nav {
-        position: static;
-        padding: 0.55rem 0.75rem;
+      .top-brand-bar {
+        margin: 0.75rem auto 0;
+        padding: 0 0.85rem;
       }
-      .nav-inner {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        gap: 0.65rem;
+      .top-brand-link img {
+        height: 30px;
       }
-      .nav-inner::-webkit-scrollbar {
-        display: none;
+      .fab-dots {
+        width: 48px;
+        height: 48px;
+        right: 0.95rem;
+        bottom: 0.95rem;
       }
-      .nav-brand {
-        font-size: 0.92rem;
-        white-space: nowrap;
-        flex-shrink: 0;
+      .bottom-nav-drawer {
+        padding: 0.75rem 4.1rem 0.75rem 0.85rem;
       }
-      .nav-links {
-        flex-wrap: nowrap;
-        gap: 0.55rem;
-        flex-shrink: 0;
-      }
-      .nav-links a {
-        font-size: 0.84rem;
-        white-space: nowrap;
-        padding: 0.15rem 0.35rem;
+      .bottom-nav-inner a {
+        font-size: 0.85rem;
+        padding: 0.28rem 0.62rem;
       }
       .font-toggle {
         font-size: 0.8rem;
-        padding: 0.2rem 0.65rem;
+        padding: 0.25rem 0.65rem;
         white-space: nowrap;
         flex-shrink: 0;
       }
@@ -569,19 +662,28 @@
 </head>
 <body>
 
-  <nav>
-    <div class="nav-inner">
-      <a href="#" class="nav-brand">七十正青春・再聚日月潭</a>
-      <div class="nav-links">
-        <a href="#guide">莉梅姐的話</a>
-        <a href="#map">旅遊地圖</a>
-        <a href="#day1">第一天・埔里記憶</a>
-        <a href="#day2">第二天・湖山舊夢</a>
-        <a href="#day3">第三天・重生與甜蜜</a>
-        <a href="#dining">晚宴與住宿</a>
-        <a href="#tips">行前參考</a>
-        <button class="font-toggle" onclick="toggleFontSize()" id="fontBtn">字體放大</button>
-      </div>
+  <div class="top-brand-bar">
+    <a href="#" class="top-brand-link" aria-label="安捷國際旅行社">
+      <img src="https://github.com/envoytraveltaiwan-walker/sunmoonlake-reunion-2026/blob/main/ENVOY_Horizontal_White.png?raw=1" alt="安捷國際旅行社 ENVOY" />
+    </a>
+  </div>
+
+  <button type="button" class="fab-dots" onclick="toggleNavDrawer()" aria-label="展開或收合導航欄" aria-expanded="false" id="navFab">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="bottom-nav-drawer" id="bottomNavDrawer" aria-label="快速導航欄">
+    <div class="bottom-nav-inner">
+      <a href="#guide" onclick="closeNavDrawer()">莉梅姐的話</a>
+      <a href="#map" onclick="closeNavDrawer()">旅遊地圖</a>
+      <a href="#day1" onclick="closeNavDrawer()">第一天・埔里記憶</a>
+      <a href="#day2" onclick="closeNavDrawer()">第二天・湖山舊夢</a>
+      <a href="#day3" onclick="closeNavDrawer()">第三天・重生與甜蜜</a>
+      <a href="#dining" onclick="closeNavDrawer()">晚宴與住宿</a>
+      <a href="#tips" onclick="closeNavDrawer()">行前參考</a>
+      <button type="button" class="font-toggle" onclick="toggleFontSize()" id="fontBtn">字體放大</button>
     </div>
   </nav>
 
@@ -614,6 +716,7 @@
       <div class="guide-signoff">安捷國際旅行社 莉梅姐 敬邀同行</div>
     </section>
 
+
     <!-- 三天兩夜旅遊地圖 -->
     <section id="map" class="story-card" style="margin-bottom: 3rem;">
       <div class="story-time-row">
@@ -626,7 +729,7 @@
       </p>
       <figure class="scenic-figure">
         <img src="https://github.com/envoytraveltaiwan-walker/sunmoonlake-reunion-2026/blob/main/Sun%20Moon%20Lake%20Reunion%20Travel%20Map.png?raw=1" alt="七十正青春再聚日月潭三天兩夜旅遊地圖" />
-        <figcaption class="scenic-caption">七十正青春・再聚日月潭 三天兩夜旅遊地圖（行程示意）</figcaption>
+        <figcaption class="scenic-caption">七十正青春・再聚日月潭 三天兩夜旅遊地圖（行程示意，非導航地圖）</figcaption>
       </figure>
     </section>
 
@@ -650,7 +753,7 @@
         </p>
         <div class="meta-footer">
           <span>車程：約 50–60 分鐘</span>
-          <span>集合地點：台中高鐵站</span>
+          <span>集合地點：台中高鐵站（細節詳見行前通知）</span>
         </div>
       </article>
 
@@ -671,6 +774,7 @@
         <p class="today-scene">
           遊覽車停靠酒廠周邊，大家可自由散步覓食（本行程不入酒廠內部參觀）。
         </p>
+
 
         <div class="meta-footer">
           <span>餐食：午餐自理</span>
@@ -713,6 +817,7 @@
           </p>
         </div>
 
+        <!-- 原本景點照片：向山遊客中心 -->
         <figure class="scenic-figure">
           <img src="https://github.com/envoytraveltaiwan-walker/sunmoonlake-reunion-2026/blob/main/%E5%90%91%E5%B1%B1%E9%81%8A%E5%AE%A2%E4%B8%AD%E5%BF%83.jpg?raw=1" alt="向山遊客中心清水模建築與湖畔倒影" />
           <figcaption class="scenic-caption">向山遊客中心的清水模建築與湖畔景觀<span class="photo-source">（圖片來源：日月潭國家風景區管理處）</span></figcaption>
@@ -796,13 +901,14 @@
           </p>
         </div>
 
+        <!-- 原本景點照片：伊達邵碼頭與遊湖湖景 -->
         <figure class="scenic-figure">
           <img src="https://github.com/envoytraveltaiwan-walker/sunmoonlake-reunion-2026/blob/main/%E4%BC%8A%E9%81%94%E9%82%B5%E7%A2%BC%E9%A0%AD.jpg?raw=1" alt="伊達邵碼頭湖畔風光與日月潭群山湖景" />
           <figcaption class="scenic-caption">伊達邵碼頭湖畔風光與日月潭群山湖景<span class="photo-source">（圖片來源：日月潭國家風景區管理處）</span></figcaption>
         </figure>
 
         <p class="today-scene">
-          09:15 搭乘專屬包船出潭遊湖，在船上聽船長導覽、遠眺拉魯島全景，並登岸走訪玄光寺。
+          08:30 飯店早餐後，我們搭乘專屬包船遊湖，在船上聽船長導覽、遠眺拉魯島全景，並登岸走訪玄光寺。
         </p>
 
         <div class="gourmet-highlight">
@@ -825,7 +931,7 @@
       <article class="story-card">
         <div class="story-time-row">
           <span class="time-badge">10:40 – 12:00 逛老街＆午餐</span>
-          <span class="era-tag">時代記憶「德化社」</span>
+          <span class="era-tag">時代記憶：老一輩口中的「德化社」</span>
         </div>
         <h3>伊達邵老街・水力發電時代的遷村記憶</h3>
         <div class="narrative-box">
@@ -868,6 +974,7 @@
           </p>
         </div>
 
+        <!-- 原本亮點照片：九族文化村歌舞展演 -->
         <figure class="scenic-figure">
           <img src="https://github.com/envoytraveltaiwan-walker/sunmoonlake-reunion-2026/blob/main/%E4%B9%9D%E6%97%8F%E6%96%87%E5%8C%96%E6%9D%91.webp?raw=1" alt="九族文化村原住民族傳統歌舞展演" />
           <figcaption class="scenic-caption">九族文化村重現台灣各原住民族的傳統建築、工藝與歌舞文化</figcaption>
@@ -902,7 +1009,7 @@
       <div class="chapter-header">
         <span class="chapter-num">第三章 ｜ 2026年12月16日（週三）</span>
         <h2 class="chapter-title">從泥土長出的堅韌與甜蜜</h2>
-        <p class="chapter-lead">我們共同經歷過 1999 年的 921 大地震，也見證了台灣從傷痛中站起來的溫柔力量。最後一天，我們讀一段跨越台日的重生故事。</p>
+        <p class="chapter-lead">我們這一代共同經歷過 1999 年的 921 大地震，也見證了台灣從傷痛中站起來的溫柔力量。最後一天，我們讀一段跨越台日的重生故事。</p>
       </div>
 
       <!-- 站點 8-0：悠閒早餐與辦理退房 -->
@@ -925,7 +1032,7 @@
       <article class="story-card">
         <div class="story-time-row">
           <span class="time-badge">09:30 – 10:30 晨光留影</span>
-          <span class="era-tag">我們的珍貴定格</span>
+          <span class="era-tag">七十歲的珍貴定格</span>
         </div>
         <h3>日月潭晨光全體大合照・把笑容留在山水間</h3>
         <p class="today-scene">
@@ -974,9 +1081,10 @@
           </p>
         </div>
 
+        <!-- 原本景點照片：桃米紙教堂 -->
         <figure class="scenic-figure">
           <img src="https://github.com/envoytraveltaiwan-walker/sunmoonlake-reunion-2026/blob/main/%E7%B4%99%E6%95%99%E5%A0%82%E5%85%A7%E9%83%A8.jpeg?raw=1" alt="桃米紙教堂內部的紙管建築" />
-          <figcaption class="scenic-caption">紙教堂內部的紙管建築<span class="photo-source">（圖片來源：日月潭國家風景區管理處）</span>，見證日本阪神與台灣921震災後的重建情誼</figcaption>
+          <figcaption class="scenic-caption">紙教堂內部的紙管建築，見證日本阪神與台灣921震災後的重建情誼</figcaption>
         </figure>
 
         <p class="today-scene">
@@ -1103,6 +1211,23 @@
   </footer>
 
   <script>
+    let isNavOpen = false;
+    function toggleNavDrawer() {
+      const drawer = document.getElementById('bottomNavDrawer');
+      const fab = document.getElementById('navFab');
+      isNavOpen = !isNavOpen;
+      drawer.classList.toggle('is-open', isNavOpen);
+      fab.setAttribute('aria-expanded', String(isNavOpen));
+    }
+
+    function closeNavDrawer() {
+      const drawer = document.getElementById('bottomNavDrawer');
+      const fab = document.getElementById('navFab');
+      isNavOpen = false;
+      drawer.classList.remove('is-open');
+      fab.setAttribute('aria-expanded', 'false');
+    }
+
     let isLarge = false;
     function toggleFontSize() {
       const html = document.documentElement;
