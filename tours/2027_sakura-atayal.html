@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -255,22 +254,13 @@ button{font:inherit}
 }
 .price-label{font-size:14px;color:var(--soft);font-weight:700}
 .price-original{
-  color:#87918b;
-  font-size:15px;
-  text-decoration:line-through;
-}
-.price-special{
   color:var(--rose);
   font-size:34px;font-weight:900;
   line-height:1.35;
 }
-.price-special small{
+.price-original small{
   color:var(--soft);
   font-size:13px;font-weight:500;
-}
-.price-save{
-  color:var(--rose);
-  font-size:13px;font-weight:800;
 }
 .price-benefit{
   font-weight:800;
@@ -468,14 +458,12 @@ button{font:inherit}
 
   <!-- 費用 -->
   <details class="accordion" id="priceDetails">
-    <summary>💰 旅展期間特惠價 ‧ 費用包含與說明</summary>
+    <summary>💰 行程費用 ‧ 費用包含與說明</summary>
     <div class="accordion-content">
       <div class="price-box">
         <div>
-          <div class="price-label">旅展期間優惠價</div>
-          <div class="price-original">原價 NT$7,900</div>
-          <div class="price-special">NT$7,570 <small>/人（雙人一室）</small></div>
-          <div class="price-save">旅展期間優惠現省 NT$330</div>
+          <div class="price-label">行程費用</div>
+          <div class="price-original">原價 NT$7,900 <small>/人（雙人一室）</small></div>
         </div>
         <div class="price-benefit">
           🚐 台北專車往返
@@ -632,7 +620,7 @@ function trackTourEvent(eventName,params={}){
   gtag('event',eventName,{
     tour_id:'2027_sakura_atayal',
     tour_name:'2027白蘭部落櫻花山林二天一夜',
-    tour_price:7570,
+    tour_price:7900,
     currency:'TWD',
     ...params
   });
