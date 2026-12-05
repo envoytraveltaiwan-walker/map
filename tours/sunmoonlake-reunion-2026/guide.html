@@ -60,19 +60,19 @@
       display: inline-flex;
       align-items: center;
       background: #142B2D;
-      padding: 0.45rem 0.85rem;
-      border-radius: 10px;
+      padding: 0.65rem 1.15rem;
+      border-radius: 12px;
       text-decoration: none;
       box-shadow: 0 6px 18px rgba(20, 43, 45, 0.12);
     }
 
     .top-brand-link img {
-      height: 36px;
+      height: 48px;
       width: auto;
       display: block;
     }
 
-    /* 右下角懸浮三點圓鈕 */
+    /* 右下角懸浮三點圓鈕（展開時自動上移至導航欄上方，不佔導航欄空間） */
     .fab-dots {
       position: fixed;
       right: 1.15rem;
@@ -90,7 +90,12 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      transition: transform 0.2s ease, background-color 0.2s ease;
+      transition: bottom 0.24s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .fab-dots.drawer-open {
+      bottom: 4.85rem;
+      background: #21484B;
     }
 
     .fab-dots:hover {
@@ -117,7 +122,7 @@
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--border-soft);
       box-shadow: 0 -10px 30px rgba(38, 35, 31, 0.14);
-      padding: 0.85rem 4.6rem 0.85rem 1rem;
+      padding: 0.65rem 0 0.75rem;
       transform: translateY(110%);
       opacity: 0;
       visibility: hidden;
@@ -130,12 +135,39 @@
       visibility: visible;
     }
 
-    .bottom-nav-inner {
+    .bottom-nav-hint {
+      max-width: 960px;
+      margin: 0 auto 0.35rem;
+      padding: 0 1rem;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .bottom-nav-scroll-wrap {
+      position: relative;
       max-width: 960px;
       margin: 0 auto;
+    }
+
+    .bottom-nav-scroll-wrap::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 2.2rem;
+      background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.96));
+      pointer-events: none;
+    }
+
+    .bottom-nav-inner {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
+      padding: 0 2.4rem 0 1rem;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
@@ -163,6 +195,11 @@
       color: #FFFFFF;
       background: var(--accent-ochre);
       border-color: var(--accent-ochre);
+    }
+
+    .bottom-nav-inner .font-toggle {
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     /* 書封 Hero Section */
@@ -403,7 +440,7 @@
       text-align: center;
     }
 
-    /* 今昔記憶對照框（保留光華島今昔對照，右圖放入真實日月潭湖景，左圖可補老照片） */
+    /* 今昔記憶對照框 */
     .memory-dual-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -598,7 +635,7 @@
         padding: 0 0.85rem;
       }
       .top-brand-link img {
-        height: 30px;
+        height: 42px;
       }
       .fab-dots {
         width: 48px;
@@ -606,8 +643,17 @@
         right: 0.95rem;
         bottom: 0.95rem;
       }
+      .fab-dots.drawer-open {
+        bottom: 4.55rem;
+      }
       .bottom-nav-drawer {
-        padding: 0.75rem 4.1rem 0.75rem 0.85rem;
+        padding: 0.55rem 0 0.65rem;
+      }
+      .bottom-nav-hint {
+        padding: 0 0.85rem;
+      }
+      .bottom-nav-inner {
+        padding: 0 2.2rem 0 0.85rem;
       }
       .bottom-nav-inner a {
         font-size: 0.85rem;
@@ -675,15 +721,21 @@
   </button>
 
   <nav class="bottom-nav-drawer" id="bottomNavDrawer" aria-label="快速導航欄">
-    <div class="bottom-nav-inner">
-      <a href="#guide" onclick="closeNavDrawer()">莉梅姐的話</a>
-      <a href="#map" onclick="closeNavDrawer()">旅遊地圖</a>
-      <a href="#day1" onclick="closeNavDrawer()">第一天・埔里記憶</a>
-      <a href="#day2" onclick="closeNavDrawer()">第二天・湖山舊夢</a>
-      <a href="#day3" onclick="closeNavDrawer()">第三天・重生與甜蜜</a>
-      <a href="#dining" onclick="closeNavDrawer()">晚宴與住宿</a>
-      <a href="#tips" onclick="closeNavDrawer()">行前參考</a>
-      <button type="button" class="font-toggle" onclick="toggleFontSize()" id="fontBtn">字體放大</button>
+    <div class="bottom-nav-hint">
+      <span>快速章節導覽</span>
+      <span>左右滑動查看更多選項 →</span>
+    </div>
+    <div class="bottom-nav-scroll-wrap">
+      <div class="bottom-nav-inner">
+        <button type="button" class="font-toggle" onclick="toggleFontSize()" id="fontBtn">字體放大</button>
+        <a href="#guide" onclick="closeNavDrawer()">引路人前言</a>
+        <a href="#map" onclick="closeNavDrawer()">旅遊地圖</a>
+        <a href="#day1" onclick="closeNavDrawer()">第一天・埔里記憶</a>
+        <a href="#day2" onclick="closeNavDrawer()">第二天・湖山舊夢</a>
+        <a href="#day3" onclick="closeNavDrawer()">第三天・重生與甜蜜</a>
+        <a href="#dining" onclick="closeNavDrawer()">晚宴與住宿</a>
+        <a href="#tips" onclick="closeNavDrawer()">行前參考</a>
+      </div>
     </div>
   </nav>
 
@@ -700,9 +752,9 @@
 
   <main class="container">
 
-    <!-- 莉梅姐引路人導讀 -->
+    <!-- 行程引路人導讀 -->
     <section id="guide" class="guide-intro">
-      <span class="guide-role">引路人的話 ｜ 安捷國際旅行社 張莉梅（莉梅姐）</span>
+      <span class="guide-role">行程引路人 ｜ 安捷國際旅行社 張莉梅（莉梅姐）</span>
       <h2>半世紀前的教室窗外，與七十歲的山水重逢</h2>
       <p>
         各位光復國中的老同學，大家好。做了一輩子的旅遊，帶過無數團走遍世界，但替同年齡、同時代成長的同學們規劃這趟七十歲同學會，心裡那份親切與感動是完全不一樣的。
@@ -713,7 +765,7 @@
       <p>
         這次我為大家安排的路線，刻意放慢腳步，不趕行程，而是把當年記憶裡的「光華島」、「德化社」，與今日的「拉魯島」、「伊達邵」重新連成一條線。我在每個景點裡，都替大家寫下了與我們成長年代相呼應的時代背景，希望大家在搭車、散步與同桌舉杯之間，能像翻閱一本老故事書一樣，把半世紀的青春慢慢聊回來。
       </p>
-      <div class="guide-signoff">安捷國際旅行社 莉梅姐 敬邀同行</div>
+      <div class="guide-signoff">行程引路人 安捷國際旅行社 張莉梅（莉梅姐） 敬邀</div>
     </section>
 
 
@@ -817,7 +869,6 @@
           </p>
         </div>
 
-        <!-- 原本景點照片：向山遊客中心 -->
         <figure class="scenic-figure">
           <img src="https://github.com/envoytraveltaiwan-walker/sunmoonlake-reunion-2026/blob/main/%E5%90%91%E5%B1%B1%E9%81%8A%E5%AE%A2%E4%B8%AD%E5%BF%83.jpg?raw=1" alt="向山遊客中心清水模建築與湖畔倒影" />
           <figcaption class="scenic-caption">向山遊客中心的清水模建築與湖畔景觀<span class="photo-source">（圖片來源：日月潭國家風景區管理處）</span></figcaption>
@@ -901,7 +952,6 @@
           </p>
         </div>
 
-        <!-- 原本景點照片：伊達邵碼頭與遊湖湖景 -->
         <figure class="scenic-figure">
           <img src="https://github.com/envoytraveltaiwan-walker/sunmoonlake-reunion-2026/blob/main/%E4%BC%8A%E9%81%94%E9%82%B5%E7%A2%BC%E9%A0%AD.jpg?raw=1" alt="伊達邵碼頭湖畔風光與日月潭群山湖景" />
           <figcaption class="scenic-caption">伊達邵碼頭湖畔風光與日月潭群山湖景<span class="photo-source">（圖片來源：日月潭國家風景區管理處）</span></figcaption>
@@ -931,7 +981,7 @@
       <article class="story-card">
         <div class="story-time-row">
           <span class="time-badge">10:40 – 12:00 逛老街＆午餐</span>
-          <span class="era-tag">時代記憶：老一輩口中的「德化社」</span>
+          <span class="era-tag">時代記憶：當年口中的「德化社」</span>
         </div>
         <h3>伊達邵老街・水力發電時代的遷村記憶</h3>
         <div class="narrative-box">
@@ -974,7 +1024,6 @@
           </p>
         </div>
 
-        <!-- 原本亮點照片：九族文化村歌舞展演 -->
         <figure class="scenic-figure">
           <img src="https://github.com/envoytraveltaiwan-walker/sunmoonlake-reunion-2026/blob/main/%E4%B9%9D%E6%97%8F%E6%96%87%E5%8C%96%E6%9D%91.webp?raw=1" alt="九族文化村原住民族傳統歌舞展演" />
           <figcaption class="scenic-caption">九族文化村重現台灣各原住民族的傳統建築、工藝與歌舞文化</figcaption>
@@ -1081,7 +1130,6 @@
           </p>
         </div>
 
-        <!-- 原本景點照片：桃米紙教堂 -->
         <figure class="scenic-figure">
           <img src="https://github.com/envoytraveltaiwan-walker/sunmoonlake-reunion-2026/blob/main/%E7%B4%99%E6%95%99%E5%A0%82%E5%85%A7%E9%83%A8.jpeg?raw=1" alt="桃米紙教堂內部的紙管建築" />
           <figcaption class="scenic-caption">紙教堂內部的紙管建築，見證日本阪神與台灣921震災後的重建情誼</figcaption>
@@ -1217,6 +1265,7 @@
       const fab = document.getElementById('navFab');
       isNavOpen = !isNavOpen;
       drawer.classList.toggle('is-open', isNavOpen);
+      fab.classList.toggle('drawer-open', isNavOpen);
       fab.setAttribute('aria-expanded', String(isNavOpen));
     }
 
@@ -1225,6 +1274,7 @@
       const fab = document.getElementById('navFab');
       isNavOpen = false;
       drawer.classList.remove('is-open');
+      fab.classList.remove('drawer-open');
       fab.setAttribute('aria-expanded', 'false');
     }
 
