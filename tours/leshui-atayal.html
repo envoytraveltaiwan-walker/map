@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -315,21 +314,15 @@ button{font:inherit}
 }
 .price-label{font-size:14px;color:var(--soft);font-weight:700}
 .price-original{
-  color:#87918b;
-  font-size:15px;
-  text-decoration:line-through;
-}
-.price-special{
   color:var(--leaf);
   font-size:34px;
   font-weight:900;
 }
-.price-special small{
+.price-original small{
   color:var(--soft);
   font-size:13px;
   font-weight:500;
 }
-.price-save{color:var(--rose);font-size:13px;font-weight:800}
 .price-benefit{font-weight:800;font-size:16px}
 .included p{font-size:15px;margin-bottom:12px}
 .info-card{
@@ -588,14 +581,12 @@ button{font:inherit}
 
   <!-- 價格 -->
   <details class="accordion" id="priceDetails">
-    <summary>💰 旅展期間特惠價 ‧ 費用包含與貼心提醒</summary>
+    <summary>💰 行程費用 ‧ 費用包含與貼心提醒</summary>
     <div class="accordion-content">
       <div class="price-box">
         <div>
-          <div class="price-label">旅展期間預約特惠價</div>
-          <div class="price-original">原價 NT$3,870</div>
-          <div class="price-special">NT$3,370 <small>/人（六人成團）</small></div>
-          <div class="price-save">旅展提早預約現省 NT$500</div>
+          <div class="price-label">行程費用</div>
+          <div class="price-original">原價 NT$3,870 <small>/人（六人成團）</small></div>
         </div>
         <div class="price-benefit">
           🚐 全程專車 ‧ 台北車站原車直達
@@ -703,7 +694,7 @@ button{font:inherit}
 const TOUR_INFO = {
   tour_id: 'leshui_atayal_day_trip',
   tour_name: '宜蘭樂水部落泰雅文化一日慢旅',
-  tour_price: 3370,
+  tour_price: 3870,
   currency: 'TWD'
 };
 
