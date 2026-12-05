@@ -484,11 +484,86 @@
       font-weight: 700;
     }
 
+    .photo-source {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
     @media (max-width: 640px) {
       html { font-size: 17px; }
-      .hero { padding: 2.5rem 1.4rem; margin: 1.2rem 0.8rem 2rem; }
-      .story-card { padding: 1.5rem 1.25rem; }
-      .menu-list { columns: 1; }
+      nav {
+        position: static;
+        padding: 0.55rem 0.75rem;
+      }
+      .nav-inner {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 0.65rem;
+      }
+      .nav-inner::-webkit-scrollbar {
+        display: none;
+      }
+      .nav-brand {
+        font-size: 0.92rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .nav-links {
+        flex-wrap: nowrap;
+        gap: 0.55rem;
+        flex-shrink: 0;
+      }
+      .nav-links a {
+        font-size: 0.84rem;
+        white-space: nowrap;
+        padding: 0.15rem 0.35rem;
+      }
+      .font-toggle {
+        font-size: 0.8rem;
+        padding: 0.2rem 0.65rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .hero {
+        padding: 1.5rem 1.25rem;
+        margin: 0.9rem 0.85rem 1.4rem;
+        border-radius: 12px;
+      }
+      .hero::before {
+        display: none;
+      }
+      .hero-tag {
+        font-size: 0.76rem;
+        padding: 0.18rem 0.7rem;
+        margin-bottom: 0.7rem;
+      }
+      .hero h1 {
+        font-size: 1.75rem;
+        margin-bottom: 0.45rem;
+      }
+      .hero-subtitle {
+        font-size: 0.98rem;
+        margin-bottom: 0.9rem;
+        line-height: 1.55;
+      }
+      .hero-meta {
+        padding-top: 0.85rem;
+        gap: 0.45rem 1rem;
+        font-size: 0.84rem;
+      }
+      .guide-intro {
+        padding: 1.5rem 1.25rem;
+        margin-bottom: 2rem;
+      }
+      .story-card {
+        padding: 1.45rem 1.2rem;
+        margin-bottom: 1.5rem;
+      }
+      .menu-list {
+        columns: 1;
+      }
     }
   </style>
 </head>
@@ -640,11 +715,11 @@
 
         <figure class="scenic-figure">
           <img src="https://github.com/envoytraveltaiwan-walker/sunmoonlake-reunion-2026/blob/main/%E5%90%91%E5%B1%B1%E9%81%8A%E5%AE%A2%E4%B8%AD%E5%BF%83.jpg?raw=1" alt="向山遊客中心清水模建築與湖畔倒影" />
-          <figcaption class="scenic-caption">向山遊客中心的清水模建築與湖畔景觀（圖片來源：日月潭國家風景區管理處）</figcaption>
+          <figcaption class="scenic-caption">向山遊客中心的清水模建築與湖畔景觀<span class="photo-source">（圖片來源：日月潭國家風景區管理處）</span></figcaption>
         </figure>
 
         <div class="gourmet-highlight">
-          <div class="gourmet-highlight-title">回家後可以與家人分享的設計巧思</div>
+          <div class="gourmet-highlight-title">值得留意的建築細節</div>
           <p>
             <strong>一、不搶風采的「地景建築」：</strong>日本建築大師團紀彥設計時，刻意不蓋高樓遮擋山景，而是讓建築像兩隻張開的手臂環抱日月潭，屋頂直接延伸成草坡，遠看彷彿建築是從土地裡自然長出來的。
           </p>
@@ -695,9 +770,9 @@
           <span class="time-badge">08:30 – 09:00 早餐與集合</span>
           <span class="era-tag">湖畔晨光</span>
         </div>
-        <h3>飯店早餐・集合前往水社碼頭</h3>
+        <h3>飯店早餐・集合前往伊達邵碼頭</h3>
         <p class="today-scene">
-          在日月潭的清新晨光中於飯店享用早餐，與老同學互道早安後，整裝前往水社碼頭準備登船遊湖。
+          在日月潭的清新晨光中於飯店享用早餐，與老同學互道早安後，整裝前往伊達邵碼頭準備登船遊湖。
         </p>
         <div class="meta-footer">
           <span>餐食：已含飯店早餐</span>
@@ -710,7 +785,7 @@
           <span class="time-badge">09:15 – 10:30 包船遊湖</span>
           <span class="era-tag">時代記憶：當年相簿裡的「光華島」</span>
         </div>
-        <h3>水社碼頭搭船・遠眺拉魯島與玄光寺</h3>
+        <h3>伊達邵碼頭搭船・遠眺拉魯島與玄光寺</h3>
         <div class="narrative-box">
           <div class="narrative-box-title">歲月故事：從「光華島」正名為「拉魯島」，以及玄奘舍利的歸鄉</div>
           <p>
@@ -722,8 +797,8 @@
         </div>
 
         <figure class="scenic-figure">
-          <img src="https://github.com/envoytraveltaiwan-walker/sunmoonlake-reunion-2026/blob/main/%E6%B0%B4%E7%A4%BE%E7%A2%BC%E9%A0%AD.jpg?raw=1" alt="水社碼頭停泊的遊船與日月潭群山湖景" />
-          <figcaption class="scenic-caption">水社碼頭停泊的遊船與日月潭群山湖景（圖片來源：日月潭國家風景區管理處）</figcaption>
+          <img src="https://github.com/envoytraveltaiwan-walker/sunmoonlake-reunion-2026/blob/main/%E4%BC%8A%E9%81%94%E9%82%B5%E7%A2%BC%E9%A0%AD.jpg?raw=1" alt="伊達邵碼頭湖畔風光與日月潭群山湖景" />
+          <figcaption class="scenic-caption">伊達邵碼頭湖畔風光與日月潭群山湖景<span class="photo-source">（圖片來源：日月潭國家風景區管理處）</span></figcaption>
         </figure>
 
         <p class="today-scene">
@@ -733,7 +808,7 @@
         <div class="gourmet-highlight">
           <div class="gourmet-highlight-title">碼頭畔的傳奇味道與必訪體驗</div>
           <p>
-            <strong>阿婆香菇茶葉蛋（自費品嚐）：</strong>這顆茶葉蛋的故事始於 1950 年代末期。當時年僅二十多歲的鄒金盆阿婆，在玄光碼頭挑扁擔賣茶葉蛋，為了做出與眾不同的風味，她選用埔里特產的香菇與魚池鄉的阿薩姆紅茶慢火熬煮，讓茶香與菇香完全滲入蛋黃。一賣超過一甲子，不僅見證了日月潭觀光史，也是許多人從童年吃到當阿公阿嬤的共同記憶。
+            <strong>阿婆香菇茶葉蛋：</strong>這顆茶葉蛋的故事始於 1950 年代末期。當時年僅二十多歲的鄒金盆阿婆，在玄光碼頭挑扁擔賣茶葉蛋，為了做出與眾不同的風味，她選用埔里特產的香菇與魚池鄉的阿薩姆紅茶慢火熬煮，讓茶香與菇香完全滲入蛋黃。一賣超過一甲子，不僅見證了日月潭觀光史，也是許多人從童年吃到當阿公阿嬤的共同記憶。
           </p>
           <p>
             <strong>拍照留念推薦：</strong>玄光寺前方的石碑刻有「日月潭」三字，正對著拉魯島，是日潭與月潭的交界點。回家後不妨翻出早年在光華島的舊照，與這次的新合照擺在一起，就是最動人的跨世代對照。
@@ -865,20 +940,20 @@
       <article class="story-card">
         <div class="story-time-row">
           <span class="time-badge">11:30 – 13:00 團體合菜</span>
-          <span class="era-tag">時代記憶：1950–60年代農村的「土埆厝」</span>
+          <span class="era-tag">時代記憶：1994年創立的埔里國宴級酒鄉料理</span>
         </div>
-        <h3>土角厝水上庭園旋轉餐廳・農村智慧的滋味</h3>
+        <h3>金都餐廳・把埔里紹興酒與山城風土端上桌</h3>
         <div class="narrative-box">
-          <div class="narrative-box-title">歲月故事：會呼吸的泥土老屋</div>
+          <div class="narrative-box-title">歲月故事：從小鎮餐廳到總統國宴的鄉土料理推手</div>
           <p>
-            在鋼筋水泥還不普及的 1950、60 年代，台灣農村最常見的就是「土角厝」。先民就地取材，用田裡的黏土混合稻草、米糠與水，赤腳踩踏均勻後放入木模曬乾成「土埆磚」堆砌成牆。這種房子冬暖夏涼、樸實厚重，卻在 921 大地震中倒塌了許多。餐廳主人為了紀念童年記憶與災後重生，特別打造了這座水上庭園餐廳。
+            創立於 1994 年（民國 83 年）的埔里金都餐廳，三十多年來致力於將埔里在地的紹興酒、茭白筍（美人腿）、香菇與山產融入台菜，更曾多次受邀承辦總統國宴。主廚善用紹興酒提香去腥，保留食材最純粹的甘甜，讓一桌合菜成為認識埔里物產與飲食文化的最佳窗口。
           </p>
         </div>
         <p class="today-scene">
-          大家圍坐在水上庭園餐廳中，品嚐招牌「土角燒肉」、清蒸活魚與埔里在地家常合菜，在返程前再好好話家常。
+          大家圍坐享用金都餐廳招牌「紹興宴」桌菜，品嚐大埔城田園組曲、老薑米糕、王老爹鴨香寶、紹興香滷豬腳、野薑花清蒸海上鮮魚、女兒紅醉冷蝦、美人丸自釀酸菜鍋等十道佳餚，在返程前再好好話家常。
         </p>
         <div class="meta-footer">
-          <span>餐食：已含團體合菜午餐</span>
+          <span>餐食：已含團體合菜午餐（金都餐廳）</span>
         </div>
       </article>
 
@@ -901,7 +976,7 @@
 
         <figure class="scenic-figure">
           <img src="https://github.com/envoytraveltaiwan-walker/sunmoonlake-reunion-2026/blob/main/%E7%B4%99%E6%95%99%E5%A0%82%E5%85%A7%E9%83%A8.jpeg?raw=1" alt="桃米紙教堂內部的紙管建築" />
-          <figcaption class="scenic-caption">紙教堂內部的紙管建築，見證日本阪神與台灣921震災後的重建情誼</figcaption>
+          <figcaption class="scenic-caption">紙教堂內部的紙管建築<span class="photo-source">（圖片來源：日月潭國家風景區管理處）</span>，見證日本阪神與台灣921震災後的重建情誼</figcaption>
         </figure>
 
         <p class="today-scene">
@@ -977,25 +1052,25 @@
         </div>
 
         <div class="dining-card">
-          <h4>12/16（三）埔里風味午餐</h4>
-          <span class="dining-sub">土角厝水上庭園旋轉餐廳 ｜ 11:30</span>
+          <h4>12/16（三）埔里紹興宴午餐</h4>
+          <span class="dining-sub">金都餐廳 ｜ 11:30</span>
           <ul class="menu-list">
-            <li>1. 福祿雙拼</li>
-            <li>2. 清蒸活魚</li>
-            <li>3. 客家小炒佐窩窩頭</li>
-            <li>4. 招牌土角燒肉</li>
-            <li>5. 涼拌過貓與刺蔥豆腐</li>
-            <li>6. 菠蘿百香蝦球</li>
-            <li>7. 蠔油香菇</li>
-            <li>8. 招牌炒米粉</li>
-            <li>9. 季節時蔬</li>
-            <li>10. 時令雞湯</li>
-            <li>11. 白飯及餐後附食</li>
+            <li>1. 大埔城田園組曲</li>
+            <li>2. 老薑米糕</li>
+            <li>3. 王老爹鴨香寶</li>
+            <li>4. 紹興香滷豬腳</li>
+            <li>5. 野薑花清蒸海上鮮魚</li>
+            <li>6. 女兒紅醉冷蝦</li>
+            <li>7. 美人丸自釀酸菜鍋</li>
+            <li>8. 宮保翠玉杏鮑菇</li>
+            <li>9. 櫻花蝦炒時蔬</li>
+            <li>10. 南投四季水果盤</li>
+            <li>11. 附臺灣白米飯</li>
           </ul>
         </div>
       </div>
       <p style="font-size: 0.88rem; color: var(--ink-muted); margin-top: 1rem; line-height: 1.75;">
-        住宿與餐廳資訊：力麗哲園飯店日潭館（南投縣魚池鄉日月村水秀街 31 號 ｜ 電話：049-285-0000）。<br>
+        住宿與餐廳資訊：力麗哲園飯店日潭館（南投縣魚池鄉日月村水秀街 31 號 ｜ 電話：049-285-0000）；金都餐廳（南投縣埔里鎮信義路 236 號 ｜ 電話：049-2995-096）。<br>
         備註：飯店餐廳若自帶酒水需酌收開瓶費 NT$300/瓶、外食清潔費 NT$100/人。若有素食或特殊飲食禁忌，請提前告知籌備小組以便安排。
       </p>
     </section>
@@ -1024,6 +1099,7 @@
   <footer>
     <p><strong>七十正青春・再聚日月潭 ｜ 光復國中70歲同學會</strong></p>
     <p>承辦服務：安捷國際旅行社</p>
+    <p style="margin-top: 0.9rem;"><a href="#" style="color: var(--accent-teal); font-weight: 700; text-decoration: none;">回到頁面最上方</a></p>
   </footer>
 
   <script>
